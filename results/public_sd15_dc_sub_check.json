@@ -1,0 +1,14 @@
+{
+  "n_chains": 40,
+  "pos_bi_median": 0.9490914705675095,
+  "pos_dc_median": 0.9565095786118896,
+  "pos_asym_median": 0.0068453729962269505,
+  "neg_bi_max_median": 0.03741085520641718,
+  "neg_dc_max_median": 0.037563249523900125,
+  "neg_dc_max_overall": 0.1497112370125251,
+  "neg_asym_max_median": 0.0005492833753221195,
+  "neg_asym_max_overall": 0.00214485083666921,
+  "bi_top1": 40,
+  "dc_top1": 40,
+  "dc_auc": 1.0
+}

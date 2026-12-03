@@ -1,0 +1,13 @@
+{
+  "gallery_size": 200,
+  "raw_safetensors_MB_per_model": 6.413,
+  "compact_fp16_sig_MB_per_model": 2.393,
+  "compact_fp16_index_200_MB": 478.62,
+  "sketch_bytes_per_model": 32,
+  "index_build_200_sec": 5.828,
+  "per_model_encode_ms": 29.14,
+  "query_encode_median_ms": 29.64,
+  "full_200_rerank_median_ms": 1766.88,
+  "two_stage_top20_median_ms": 175.42,
+  "speedup_ratio": 10.07
+}
