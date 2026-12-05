@@ -1,0 +1,12 @@
+# Core weight-only DC-Sub scoring, conformal calibration, and figure reproduction
+numpy>=1.24.0
+scipy>=1.10.0
+torch>=2.1.0
+safetensors>=0.4.0
+matplotlib>=3.7.0
+
+# Optional: only required for re-running GPU continued-training stress suites (scripts 08, 09, 16)
+# diffusers>=0.27.0
+# transformers>=4.38.0
+# peft>=0.10.0
+# pillow>=10.0.0

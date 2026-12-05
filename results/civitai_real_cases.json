@@ -1,0 +1,111 @@
+{
+  "continuation_pairs": [
+    {
+      "case": "Alin Z-Image",
+      "query": "Alin_P2",
+      "candidate": "Alin_P",
+      "label": "Author-declared continuation; base path matches, immutable hash absent",
+      "common_modules": 240,
+      "ranks_q": [
+        32
+      ],
+      "ranks_p": [
+        32
+      ],
+      "elapsed_sec": 2.518,
+      "scores": {
+        "raw_factor_cosine": 0.9676506170424396,
+        "layer_cosine": 0.8329429946792218,
+        "output_subspace": 0.7230376640955609,
+        "input_subspace": 0.9064555404914751,
+        "bilateral_subspace": 0.8147466022935179,
+        "bilateral_energy_p_in_q": 0.6565004008334774,
+        "dir_energy_asym": 0.007098877632871966,
+        "dc_sub_1.0": 0.8218454799263899,
+        "dc_sub_1.5": 0.8253949187428259
+      }
+    },
+    {
+      "case": "Pokemon Sprite",
+      "query": "Pokemon_P2",
+      "candidate": "Pokemon_P",
+      "label": "Author-declared continuation; stored base SHA256 matches",
+      "common_modules": 986,
+      "ranks_q": [
+        32
+      ],
+      "ranks_p": [
+        32
+      ],
+      "elapsed_sec": 5.047,
+      "scores": {
+        "raw_factor_cosine": 0.9375413915719747,
+        "layer_cosine": 0.7201623537965262,
+        "output_subspace": 0.5568838396546784,
+        "input_subspace": 0.7391425488757453,
+        "bilateral_subspace": 0.6480131942652103,
+        "bilateral_energy_p_in_q": 0.34757537706937075,
+        "dir_energy_asym": 0.01651024171088664,
+        "dc_sub_1.0": 0.664523435976097,
+        "dc_sub_1.5": 0.6727785568315403
+      }
+    },
+    {
+      "case": "Alin Krea2",
+      "query": "Alin_Krea_P2",
+      "candidate": "Alin_Krea_P",
+      "label": "Author-declared continuation from v1 epoch9; base path matches; exact origin checkpoint unverified",
+      "common_modules": 256,
+      "ranks_q": [
+        32
+      ],
+      "ranks_p": [
+        32
+      ],
+      "elapsed_sec": 3.448,
+      "scores": {
+        "raw_factor_cosine": 0.9883816208534375,
+        "layer_cosine": 0.8907037308153293,
+        "output_subspace": 0.7989827361889185,
+        "input_subspace": 0.9429450311387574,
+        "bilateral_subspace": 0.8709638836638384,
+        "bilateral_energy_p_in_q": 0.698513161786061,
+        "dir_energy_asym": 0.006356329694517937,
+        "dc_sub_1.0": 0.8773202133583563,
+        "dc_sub_1.5": 0.8804983782056153
+      }
+    }
+  ],
+  "unrelated_controls": [
+    {
+      "case": "Pokemon_P2 vs Noob_detail_background (unrelated, UNet overlap)",
+      "common_modules": 722,
+      "scores": {
+        "raw_factor_cosine": 0.0,
+        "layer_cosine": -9.508934046828597e-05,
+        "output_subspace": 0.026474219989715192,
+        "input_subspace": 0.004914917537017223,
+        "bilateral_subspace": 0.015694568763366213,
+        "bilateral_energy_p_in_q": 0.0001480194025529806,
+        "dir_energy_asym": 3.112712057776521e-05,
+        "dc_sub_1.0": 0.01572569588394398,
+        "dc_sub_1.5": 0.01574125944423286
+      }
+    },
+    {
+      "case": "Pokemon_P2 vs Noob_quality_background (unrelated, different base)",
+      "common_modules": 986,
+      "scores": {
+        "raw_factor_cosine": 0.0,
+        "layer_cosine": 0.00019178821860615946,
+        "output_subspace": 0.031240914020585167,
+        "input_subspace": 0.00667985594668268,
+        "bilateral_subspace": 0.018960384983633952,
+        "bilateral_energy_p_in_q": 0.00021104509951681266,
+        "dir_energy_asym": 2.59013340850243e-05,
+        "dc_sub_1.0": 0.018986286317718978,
+        "dc_sub_1.5": 0.01899923698476149
+      }
+    }
+  ]
+}
