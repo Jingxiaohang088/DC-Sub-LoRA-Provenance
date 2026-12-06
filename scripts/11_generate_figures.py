@@ -643,9 +643,9 @@ def make_fig3():
     ax.set_ylabel("Score (Median & IQR)")
     ax.set_ylim(0.05, 1.02)
 
-    # (d) GPU Exp B: 512x512 RGB Rank-16 (120 -> 1200 steps), margin P - max(I_ind)
+    # (d) GPU Exp B: 512x512 RGB Rank-16 (120 -> 1200 steps, n=15), margin P - max(I_ind)
     ax = axes[1, 1]
-    rgb_rows = list(csv.DictReader((RES / "rgb512_rank16_long_raw.csv").open(encoding="utf-8")))
+    rgb_rows = list(csv.DictReader((RES / "v4_rgb512_rank16_long_n15_raw.csv").open(encoding="utf-8")))
     fams_rgb = sorted({r["family"] for r in rgb_rows})
     steps_rgb = [120, 300, 600, 900, 1200]
     by_rgb = defaultdict(dict)
@@ -672,7 +672,7 @@ def make_fig3():
         ax.plot(steps_rgb, med, label=lbl, color=col, marker=mk, ls=ls, lw=1.9, ms=4.8)
         ax.fill_between(steps_rgb, q25, q75, color=col, alpha=0.14)
     ax.axhline(0.0, color="#111111", ls="--", lw=1.2)
-    ax.set_title("(d) RGB512-Long (Rank-16): Margin vs. $I_{\\mathrm{ind}}$ (to 1,200 Steps)")
+    ax.set_title("(d) RGB512-Long (Rank-16, $n=15$): Margin vs. $I_{\\mathrm{ind}}$ (to 1,200 Steps)")
     ax.set_xlabel("Continuation Steps ($D$)")
     ax.set_ylabel("Margin: $S(D,P) - \\max S(D, I_{\\mathrm{ind}})$")
     ax.set_xticks(steps_rgb)
@@ -688,10 +688,10 @@ def make_fig3():
 
 
 # ==============================================================================
-# Figure 4: 2x2x2 Sibling Confounder Factorial Ablation (Step 320, 6 RGB families)
+# Figure 4: 2x2x2 Sibling Confounder Factorial Ablation (Step 320, 12 RGB families)
 # ==============================================================================
 def make_fig4():
-    fac = json.loads((RES / "factorial_2x2x2_summary.json").read_text(encoding="utf-8"))["320"]
+    fac = json.loads((RES / "v4_factorial_2x2x2_n12_summary.json").read_text(encoding="utf-8"))["steps"]["320"]
     cells = ["I1_D1_S1", "I1_D1_S0", "I1_D0_S1", "I1_D0_S0",
              "I0_D1_S1", "I0_D1_S0", "I0_D0_S1", "I0_D0_S0"]
     cell_labels = [
@@ -725,12 +725,12 @@ def make_fig4():
     ax1.set_yticks(y, cell_labels, fontsize=8.0)
     ax1.invert_yaxis()
     ax1.set_xlabel("Max Sibling Score (Bars) vs. True Ancestor Median (Dashed Lines)")
-    ax1.set_title("(a) Fac-2x2x2: Sibling Score by Confounder Cell (Step 320)")
+    ax1.set_title("(a) Fac-2x2x2 ($n=12$): Sibling Score by Confounder Cell (Step 320)")
     ax1.set_xlim(0.0, 0.92)
     ax1.grid(axis="x", alpha=0.22)
     ax1.legend(loc="lower right", frameon=True, framealpha=0.92)
 
-    # Panel (b): Heatmap of Ancestor Top-1 Accuracy (/6) and Median Margin
+    # Panel (b): Heatmap of Ancestor Top-1 Accuracy (/12) and Median Margin
     top1_mat = np.array([[fac[c][m[0]]["top1"] for m in methods] for c in cells], dtype=float)
     marg_mat = np.array([[fac[c][m[0]]["margin_med"] for m in methods] for c in cells], dtype=float)
     im = ax2.imshow(marg_mat, cmap="RdYlGn", vmin=-0.22, vmax=0.70, aspect="auto")
@@ -741,11 +741,11 @@ def make_fig4():
             t1 = int(top1_mat[i, j])
             mg = marg_mat[i, j]
             txt_col = "white" if mg < -0.08 or mg > 0.55 else "#111111"
-            ax2.text(j, i, f"{t1}/6\n({mg:+.2f})", ha="center", va="center",
-                     fontsize=7.8, fontweight="bold" if t1 < 6 else "normal", color=txt_col)
+            ax2.text(j, i, f"{t1}/12\n({mg:+.2f})", ha="center", va="center",
+                     fontsize=7.8, fontweight="bold" if t1 < 12 else "normal", color=txt_col)
     cbar = fig.colorbar(im, ax=ax2, fraction=0.046, pad=0.04)
     cbar.set_label("Median Margin $S(D,P) - \\max S(D, \\mathrm{Sibling})$", fontsize=8.5)
-    ax2.set_title("(b) Top-1 (/6) & Median Margin Matrix")
+    ax2.set_title("(b) Top-1 (/12) & Median Margin Matrix")
 
     fig.tight_layout()
     save_fig(fig, "fig4_factorial_2x2x2")
@@ -829,7 +829,7 @@ def make_fig5():
 # Figure 6: Protocol v2 — Downstream LR Sensitivity & 200-Distractor SimHash Recall@M
 # ==============================================================================
 def make_fig6():
-    lr_data = json.loads((RES / "v2_gpu_lr_sensitivity.json").read_text(encoding="utf-8"))
+    lr_data = json.loads((RES / "v4_gpu_lr_sensitivity_n15.json").read_text(encoding="utf-8"))["lrs"]
     sh_data = json.loads((RES / "v2_simhash_200gallery_recall.json").read_text(encoding="utf-8"))
     steps = [60, 120, 240, 360, 480, 600]
 
@@ -858,15 +858,15 @@ def make_fig6():
                      mfc=(PAL["cos"] if filled else "white"), mew=mew,
                      label=f"Layer Cos. (lr={lr_lbl})")
     ax1.axhline(0.0, color="#111111", ls="--", lw=1.2)
-    ax1.annotate("$\\Delta_{\\mathrm{dir}}$ peaks @240\n(lr=3e-4 turnover)",
-                 xy=(240, lr_data["3e-04"]["steps"]["240"]["dc_sub_1.0"]["margin_med"]),
-                 xytext=(150, 0.03), fontsize=8.8, color="#005282", fontweight="bold",
-                 bbox=dict(boxstyle="round,pad=0.18", facecolor="white", edgecolor="#005282", alpha=0.9),
+    ax1.annotate("$\\Delta_{\\mathrm{dir}}$ peaks @120\n(lr=3e-4 turnover)",
+                 xy=(120, lr_data["3e-04"]["steps"]["120"]["dc_sub_1.0"]["margin_med"]),
+                 xytext=(155, -0.082), fontsize=8.5, color="#005282", fontweight="bold",
+                 bbox=dict(boxstyle="round,pad=0.18", facecolor="white", edgecolor="#005282", alpha=0.95),
                  arrowprops=dict(arrowstyle="->", color="#005282", lw=1.1))
     ax1.set_xticks(steps)
     ax1.set_xlabel("Continuation Steps ($D$)")
     ax1.set_ylabel("Median Ancestor Margin vs. $I_3^{\\mathrm{ind}}$")
-    ax1.set_title("(a) LR-Sens: Downstream LR Sensitivity (3 RGB Families)")
+    ax1.set_title("(a) LR-Sens: Downstream LR Sensitivity (15 RGB Families)")
     ax1.set_ylim(-0.10, 0.34)
     ax1.grid(True, alpha=0.22)
     ax1.legend(loc="upper center", bbox_to_anchor=(0.5, -0.17), ncol=2, fontsize=8.5,
