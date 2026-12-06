@@ -1,0 +1,52 @@
+{
+  "status": "FROZEN_BEFORE_V4_SCALEUP_EXECUTION",
+  "frozen_at_utc": "2026-12-04T11:54:57.137195+00:00",
+  "script_sha256": {
+    "18_gpu_scaleup_v4.py": "0eb372280785c2129fb667c1649f76aeab8b3df3308bcae9f5e6256693955d07"
+  },
+  "scaleup_targets": {
+    "LR-Sens": {
+      "from_n": 3,
+      "to_n": 15,
+      "new_families": 12,
+      "lrs": [
+        5e-05,
+        0.0001,
+        0.0003
+      ],
+      "steps": [
+        60,
+        120,
+        240,
+        360,
+        480,
+        600
+      ]
+    },
+    "RGB512-Long": {
+      "from_n": 6,
+      "to_n": 15,
+      "new_families": 9,
+      "rank": 16,
+      "K": 12,
+      "steps": [
+        120,
+        300,
+        600,
+        900,
+        1200
+      ]
+    },
+    "Fac-2x2x2": {
+      "from_n": 6,
+      "to_n": 12,
+      "new_families": 6,
+      "cells": 8,
+      "steps": [
+        80,
+        320
+      ]
+    }
+  },
+  "reporting_clause": "All scaled-up v4 results (including any failures or margin drops at n=12/15) will be reported openly alongside exact Clopper-Pearson 95% CIs; original v2 frozen scripts remain untouched."
+}
