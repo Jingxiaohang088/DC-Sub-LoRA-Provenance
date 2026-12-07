@@ -788,11 +788,11 @@ def make_fig5():
     # Panel (b): Real Civitai Multi-Architecture Rank-32 Cases
     cases = civ["continuation_pairs"] + civ["unrelated_controls"]
     clabels = [
-        "Alin\nZ-Image\n(240 mods)",
-        "Pokemon\nNoobAI\n(986 mods)",
-        "Alin\nKrea2\n(256 mods)",
-        "Control 1\nNoob Detail\n(722 mods)",
-        "Control 2\nDiff. Base\n(986 mods)",
+        "Wild Pair 1\n(240 mods)",
+        "Wild Pair 2\n(986 mods)",
+        "Wild Pair 3\n(256 mods)",
+        "Control 1\n(722 mods)",
+        "Control 2\n(986 mods)",
     ]
     x = np.arange(len(cases))
     w = 0.19

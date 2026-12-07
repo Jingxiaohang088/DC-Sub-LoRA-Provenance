@@ -1,0 +1,518 @@
+{
+  "sd15": {
+    "n_cal": 40,
+    "n_test": 150,
+    "methods": {
+      "output_subspace": {
+        "tau_strict_cal": 0.1661235628209456,
+        "tau_conformal_a5": 0.0903643708990387,
+        "tau_conformal_a10": 0.07320489974789975,
+        "strict_eval": {
+          "C_recall": 150,
+          "C_top1": 150,
+          "P_recall": 149,
+          "P_only_recall": 144,
+          "P_both_recall": 5,
+          "P_top1": 150,
+          "FPIR": 5
+        },
+        "conformal_a5_eval": {
+          "C_recall": 150,
+          "P_recall": 150,
+          "FPIR": 10
+        },
+        "conformal_a10_eval": {
+          "C_recall": 150,
+          "P_recall": 150,
+          "FPIR": 16
+        },
+        "ancestor_open_set": {
+          "n": 150,
+          "auc": 0.9979555555555556,
+          "top1": 1.0,
+          "fnir@fpir1": 0.08666666666666667,
+          "emp_fpir@1": 0.006666666666666667,
+          "fnir@fpir5": 0.0,
+          "emp_fpir@5": 0.04666666666666667,
+          "auc_ci95": [
+            0.9949777777777777,
+            0.9998233333333333
+          ]
+        },
+        "parent_open_set": {
+          "n": 150,
+          "auc": 0.9994222222222222,
+          "top1": 1.0,
+          "fnir@fpir1": 0.03333333333333333,
+          "emp_fpir@1": 0.006666666666666667,
+          "fnir@fpir5": 0.0,
+          "emp_fpir@5": 0.02,
+          "auc_ci95": [
+            0.9983111111111111,
+            1.0
+          ]
+        }
+      },
+      "input_subspace": {
+        "tau_strict_cal": 0.5219289880248718,
+        "tau_conformal_a5": 0.4089711329860942,
+        "tau_conformal_a10": 0.3628301699934252,
+        "strict_eval": {
+          "C_recall": 150,
+          "C_top1": 150,
+          "P_recall": 147,
+          "P_only_recall": 143,
+          "P_both_recall": 4,
+          "P_top1": 150,
+          "FPIR": 4
+        },
+        "conformal_a5_eval": {
+          "C_recall": 150,
+          "P_recall": 148,
+          "FPIR": 5
+        },
+        "conformal_a10_eval": {
+          "C_recall": 150,
+          "P_recall": 148,
+          "FPIR": 6
+        },
+        "ancestor_open_set": {
+          "n": 150,
+          "auc": 0.9950666666666667,
+          "top1": 1.0,
+          "fnir@fpir1": 0.04,
+          "emp_fpir@1": 0.006666666666666667,
+          "fnir@fpir5": 0.013333333333333334,
+          "emp_fpir@5": 0.03333333333333333,
+          "auc_ci95": [
+            0.9884866666666666,
+            0.9994666666666666
+          ]
+        },
+        "parent_open_set": {
+          "n": 150,
+          "auc": 0.9994666666666666,
+          "top1": 1.0,
+          "fnir@fpir1": 0.013333333333333334,
+          "emp_fpir@1": 0.006666666666666667,
+          "fnir@fpir5": 0.0,
+          "emp_fpir@5": 0.02666666666666667,
+          "auc_ci95": [
+            0.9984,
+            1.0
+          ]
+        }
+      },
+      "bilateral_subspace": {
+        "tau_strict_cal": 0.286743831361593,
+        "tau_conformal_a5": 0.2151629273054567,
+        "tau_conformal_a10": 0.2044002333170337,
+        "strict_eval": {
+          "C_recall": 150,
+          "C_top1": 150,
+          "P_recall": 148,
+          "P_only_recall": 142,
+          "P_both_recall": 6,
+          "P_top1": 150,
+          "FPIR": 6
+        },
+        "conformal_a5_eval": {
+          "C_recall": 150,
+          "P_recall": 149,
+          "FPIR": 6
+        },
+        "conformal_a10_eval": {
+          "C_recall": 150,
+          "P_recall": 149,
+          "FPIR": 6
+        },
+        "ancestor_open_set": {
+          "n": 150,
+          "auc": 0.9967555555555555,
+          "top1": 1.0,
+          "fnir@fpir1": 0.06,
+          "emp_fpir@1": 0.006666666666666667,
+          "fnir@fpir5": 0.006666666666666667,
+          "emp_fpir@5": 0.04,
+          "auc_ci95": [
+            0.992,
+            0.9998222222222222
+          ]
+        },
+        "parent_open_set": {
+          "n": 150,
+          "auc": 0.9995555555555555,
+          "top1": 1.0,
+          "fnir@fpir1": 0.02666666666666667,
+          "emp_fpir@1": 0.006666666666666667,
+          "fnir@fpir5": 0.0,
+          "emp_fpir@5": 0.013333333333333334,
+          "auc_ci95": [
+            0.9986666666666667,
+            1.0
+          ]
+        }
+      },
+      "dc_sub_1.0": {
+        "tau_strict_cal": 0.30946531560591295,
+        "tau_conformal_a5": 0.2972495292857022,
+        "tau_conformal_a10": 0.20675859978289962,
+        "strict_eval": {
+          "C_recall": 150,
+          "C_top1": 150,
+          "P_recall": 148,
+          "P_only_recall": 142,
+          "P_both_recall": 6,
+          "P_top1": 150,
+          "FPIR": 6
+        },
+        "conformal_a5_eval": {
+          "C_recall": 150,
+          "P_recall": 148,
+          "FPIR": 7
+        },
+        "conformal_a10_eval": {
+          "C_recall": 150,
+          "P_recall": 149,
+          "FPIR": 7
+        },
+        "ancestor_open_set": {
+          "n": 150,
+          "auc": 0.9976444444444444,
+          "top1": 1.0,
+          "fnir@fpir1": 0.08,
+          "emp_fpir@1": 0.006666666666666667,
+          "fnir@fpir5": 0.006666666666666667,
+          "emp_fpir@5": 0.04666666666666667,
+          "auc_ci95": [
+            0.9944877777777777,
+            0.9997333333333334
+          ]
+        },
+        "parent_open_set": {
+          "n": 150,
+          "auc": 0.9992444444444445,
+          "top1": 1.0,
+          "fnir@fpir1": 0.02666666666666667,
+          "emp_fpir@1": 0.006666666666666667,
+          "fnir@fpir5": 0.0,
+          "emp_fpir@5": 0.013333333333333334,
+          "auc_ci95": [
+            0.9976888888888888,
+            1.0
+          ]
+        },
+        "dir_acc_P_to_D": 0.9533333333333334,
+        "dir_acc_C_to_D": 0.9133333333333333
+      },
+      "dc_sub_1.5": {
+        "tau_strict_cal": 0.38431215938221525,
+        "tau_conformal_a5": 0.3025023782477568,
+        "tau_conformal_a10": 0.2078783206917017,
+        "strict_eval": {
+          "C_recall": 150,
+          "C_top1": 149,
+          "P_recall": 148,
+          "P_only_recall": 144,
+          "P_both_recall": 4,
+          "P_top1": 149,
+          "FPIR": 4
+        },
+        "conformal_a5_eval": {
+          "C_recall": 150,
+          "P_recall": 148,
+          "FPIR": 7
+        },
+        "conformal_a10_eval": {
+          "C_recall": 150,
+          "P_recall": 149,
+          "FPIR": 8
+        },
+        "ancestor_open_set": {
+          "n": 150,
+          "auc": 0.9961333333333333,
+          "top1": 0.9933333333333333,
+          "fnir@fpir1": 0.04666666666666667,
+          "emp_fpir@1": 0.006666666666666667,
+          "fnir@fpir5": 0.006666666666666667,
+          "emp_fpir@5": 0.04666666666666667,
+          "auc_ci95": [
+            0.9894222222222222,
+            0.9998222222222222
+          ]
+        },
+        "parent_open_set": {
+          "n": 150,
+          "auc": 0.998,
+          "top1": 0.9933333333333333,
+          "fnir@fpir1": 0.02666666666666667,
+          "emp_fpir@1": 0.006666666666666667,
+          "fnir@fpir5": 0.0,
+          "emp_fpir@5": 0.02,
+          "auc_ci95": [
+            0.9937322222222222,
+            1.0
+          ]
+        }
+      }
+    }
+  },
+  "sdxl": {
+    "n_cal": 20,
+    "n_test": 80,
+    "methods": {
+      "output_subspace": {
+        "tau_strict_cal": 0.10263893409890726,
+        "tau_conformal_a5": 0.10263893409890726,
+        "tau_conformal_a10": 0.06723721576463859,
+        "strict_eval": {
+          "C_recall": 80,
+          "C_top1": 80,
+          "P_recall": 79,
+          "P_only_recall": 79,
+          "P_both_recall": 0,
+          "P_top1": 79,
+          "FPIR": 0
+        },
+        "conformal_a5_eval": {
+          "C_recall": 80,
+          "P_recall": 79,
+          "FPIR": 0
+        },
+        "conformal_a10_eval": {
+          "C_recall": 80,
+          "P_recall": 79,
+          "FPIR": 9
+        },
+        "ancestor_open_set": {
+          "n": 80,
+          "auc": 0.98765625,
+          "top1": 0.9875,
+          "fnir@fpir1": 0.0125,
+          "emp_fpir@1": 0.0,
+          "fnir@fpir5": 0.0125,
+          "emp_fpir@5": 0.0,
+          "auc_ci95": [
+            0.9625,
+            1.0
+          ]
+        },
+        "parent_open_set": {
+          "n": 80,
+          "auc": 1.0,
+          "top1": 1.0,
+          "fnir@fpir1": 0.0,
+          "emp_fpir@1": 0.0,
+          "fnir@fpir5": 0.0,
+          "emp_fpir@5": 0.0,
+          "auc_ci95": [
+            1.0,
+            1.0
+          ]
+        }
+      },
+      "input_subspace": {
+        "tau_strict_cal": 0.07902492992380088,
+        "tau_conformal_a5": 0.07902492992380088,
+        "tau_conformal_a10": 0.05538707298957531,
+        "strict_eval": {
+          "C_recall": 80,
+          "C_top1": 80,
+          "P_recall": 80,
+          "P_only_recall": 73,
+          "P_both_recall": 7,
+          "P_top1": 80,
+          "FPIR": 7
+        },
+        "conformal_a5_eval": {
+          "C_recall": 80,
+          "P_recall": 80,
+          "FPIR": 7
+        },
+        "conformal_a10_eval": {
+          "C_recall": 80,
+          "P_recall": 80,
+          "FPIR": 8
+        },
+        "ancestor_open_set": {
+          "n": 80,
+          "auc": 0.9990625,
+          "top1": 1.0,
+          "fnir@fpir1": 0.0375,
+          "emp_fpir@1": 0.0,
+          "fnir@fpir5": 0.0,
+          "emp_fpir@5": 0.025,
+          "auc_ci95": [
+            0.9968710937499999,
+            1.0
+          ]
+        },
+        "parent_open_set": {
+          "n": 80,
+          "auc": 1.0,
+          "top1": 1.0,
+          "fnir@fpir1": 0.0,
+          "emp_fpir@1": 0.0,
+          "fnir@fpir5": 0.0,
+          "emp_fpir@5": 0.0,
+          "auc_ci95": [
+            1.0,
+            1.0
+          ]
+        }
+      },
+      "bilateral_subspace": {
+        "tau_strict_cal": 0.058901052945481425,
+        "tau_conformal_a5": 0.058901052945481425,
+        "tau_conformal_a10": 0.05349902215604936,
+        "strict_eval": {
+          "C_recall": 80,
+          "C_top1": 80,
+          "P_recall": 80,
+          "P_only_recall": 75,
+          "P_both_recall": 5,
+          "P_top1": 80,
+          "FPIR": 5
+        },
+        "conformal_a5_eval": {
+          "C_recall": 80,
+          "P_recall": 80,
+          "FPIR": 5
+        },
+        "conformal_a10_eval": {
+          "C_recall": 80,
+          "P_recall": 80,
+          "FPIR": 7
+        },
+        "ancestor_open_set": {
+          "n": 80,
+          "auc": 0.9996875,
+          "top1": 1.0,
+          "fnir@fpir1": 0.0125,
+          "emp_fpir@1": 0.0,
+          "fnir@fpir5": 0.0,
+          "emp_fpir@5": 0.025,
+          "auc_ci95": [
+            0.99859375,
+            1.0
+          ]
+        },
+        "parent_open_set": {
+          "n": 80,
+          "auc": 1.0,
+          "top1": 1.0,
+          "fnir@fpir1": 0.0,
+          "emp_fpir@1": 0.0,
+          "fnir@fpir5": 0.0,
+          "emp_fpir@5": 0.0,
+          "auc_ci95": [
+            1.0,
+            1.0
+          ]
+        }
+      },
+      "dc_sub_1.0": {
+        "tau_strict_cal": 0.058901052945481425,
+        "tau_conformal_a5": 0.058901052945481425,
+        "tau_conformal_a10": 0.05349902215604936,
+        "strict_eval": {
+          "C_recall": 80,
+          "C_top1": 80,
+          "P_recall": 80,
+          "P_only_recall": 75,
+          "P_both_recall": 5,
+          "P_top1": 80,
+          "FPIR": 5
+        },
+        "conformal_a5_eval": {
+          "C_recall": 80,
+          "P_recall": 80,
+          "FPIR": 5
+        },
+        "conformal_a10_eval": {
+          "C_recall": 80,
+          "P_recall": 80,
+          "FPIR": 7
+        },
+        "ancestor_open_set": {
+          "n": 80,
+          "auc": 0.9996875,
+          "top1": 1.0,
+          "fnir@fpir1": 0.0125,
+          "emp_fpir@1": 0.0,
+          "fnir@fpir5": 0.0,
+          "emp_fpir@5": 0.025,
+          "auc_ci95": [
+            0.99859375,
+            1.0
+          ]
+        },
+        "parent_open_set": {
+          "n": 80,
+          "auc": 1.0,
+          "top1": 1.0,
+          "fnir@fpir1": 0.0,
+          "emp_fpir@1": 0.0,
+          "fnir@fpir5": 0.0,
+          "emp_fpir@5": 0.0,
+          "auc_ci95": [
+            1.0,
+            1.0
+          ]
+        },
+        "dir_acc_P_to_D": 0.975,
+        "dir_acc_C_to_D": 0.875
+      },
+      "dc_sub_1.5": {
+        "tau_strict_cal": 0.058901052945481425,
+        "tau_conformal_a5": 0.058901052945481425,
+        "tau_conformal_a10": 0.05349902215604936,
+        "strict_eval": {
+          "C_recall": 80,
+          "C_top1": 80,
+          "P_recall": 80,
+          "P_only_recall": 75,
+          "P_both_recall": 5,
+          "P_top1": 80,
+          "FPIR": 5
+        },
+        "conformal_a5_eval": {
+          "C_recall": 80,
+          "P_recall": 80,
+          "FPIR": 5
+        },
+        "conformal_a10_eval": {
+          "C_recall": 80,
+          "P_recall": 80,
+          "FPIR": 8
+        },
+        "ancestor_open_set": {
+          "n": 80,
+          "auc": 0.9996875,
+          "top1": 1.0,
+          "fnir@fpir1": 0.0125,
+          "emp_fpir@1": 0.0,
+          "fnir@fpir5": 0.0,
+          "emp_fpir@5": 0.025,
+          "auc_ci95": [
+            0.99859375,
+            1.0
+          ]
+        },
+        "parent_open_set": {
+          "n": 80,
+          "auc": 1.0,
+          "top1": 1.0,
+          "fnir@fpir1": 0.0,
+          "emp_fpir@1": 0.0,
+          "fnir@fpir5": 0.0,
+          "emp_fpir@5": 0.0,
+          "auc_ci95": [
+            1.0,
+            1.0
+          ]
+        }
+      }
+    }
+  }
+}

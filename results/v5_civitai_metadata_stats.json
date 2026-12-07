@@ -1,0 +1,125 @@
+{
+  "sd15": {
+    "n_original_files": 145,
+    "n_with_metadata": 109,
+    "n_with_train_steps": 96,
+    "steps_min": 50,
+    "steps_q25": 1995,
+    "steps_median": 3453,
+    "steps_q75": 7255,
+    "steps_max": 520000,
+    "pct_ge_600": 91.7,
+    "pct_ge_1200": 89.6,
+    "rank_counts_top6": [
+      [
+        128,
+        66
+      ],
+      [
+        32,
+        22
+      ],
+      [
+        64,
+        17
+      ],
+      [
+        8,
+        12
+      ],
+      [
+        16,
+        7
+      ],
+      [
+        4,
+        4
+      ]
+    ]
+  },
+  "sdxl": {
+    "n_original_files": 108,
+    "n_with_metadata": 99,
+    "n_with_train_steps": 81,
+    "steps_min": 30,
+    "steps_q25": 900,
+    "steps_median": 2700,
+    "steps_q75": 7500,
+    "steps_max": 47100,
+    "pct_ge_600": 85.2,
+    "pct_ge_1200": 67.9,
+    "rank_counts_top6": [
+      [
+        32,
+        46
+      ],
+      [
+        64,
+        24
+      ],
+      [
+        16,
+        13
+      ],
+      [
+        8,
+        12
+      ],
+      [
+        4,
+        4
+      ],
+      [
+        24,
+        2
+      ]
+    ]
+  },
+  "combined": {
+    "n_original_files": 253,
+    "n_with_metadata": 208,
+    "n_with_train_steps": 177,
+    "steps_min": 30,
+    "steps_q25": 1500,
+    "steps_median": 3200,
+    "steps_q75": 7442,
+    "steps_max": 520000,
+    "pct_ge_600": 88.7,
+    "pct_ge_1200": 79.7,
+    "rank_counts_top8": [
+      [
+        32,
+        68
+      ],
+      [
+        128,
+        66
+      ],
+      [
+        64,
+        41
+      ],
+      [
+        8,
+        24
+      ],
+      [
+        16,
+        20
+      ],
+      [
+        4,
+        8
+      ],
+      [
+        96,
+        2
+      ],
+      [
+        256,
+        2
+      ]
+    ],
+    "note": "Reflects total recorded Kohya training steps (ss_max_train_steps / ss_steps) in original public Civitai adapter headers, not continuation-only steps."
+  }
+}

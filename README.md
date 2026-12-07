@@ -1,6 +1,6 @@
 # DC-Sub: Drift-Compensated Asymmetric Subspace Screening for Continued LoRA Provenance
 
-Official code, pre-registered frozen evaluation protocol, and archived score tables accompanying the manuscript:
+Official code, protocol-frozen frozen evaluation protocol, and archived score tables accompanying the manuscript:
 
 > **Ranking Outlives Thresholds: Drift-Compensated Asymmetric Subspace Screening for Continued LoRA Provenance**  
 > Jia Fan<sup>a</sup>, Qilin Jing<sup>a,*</sup>, Haocheng Wang<sup>a</sup>, Chao Qi<sup>b</sup>  
@@ -24,9 +24,9 @@ $$S_{\text{DC}}(q, p; \lambda) = S_{\text{bi}}(q, p) + \lambda \max\bigl(0,\; \D
 paired with finite-sample **Split Conformal** threshold calibration across all four open-set gallery scenarios (CP-both, P-only, C-only, and sourceless abstention).
 
 ### Key Headline Findings
-- **Cross-step drift reduction**: up to **67%** reduction across 60–600 continuation steps (`results/dc_sub_validation.json`).
+- **Cross-step drift reduction**: by **56%–67%** at standard learning rates ($\le 10^{-4}$; turning over under aggressive $\mathrm{lr}=3\times 10^{-4}$) (`results/dc_sub_validation.json`).
 - **Hard-sibling ancestor recall**: lifts worst-case hard-sibling recall from **51/120** to **120/120** at **1/120 empirical FPIR** under a family-level Split Conformal bound of $\alpha = 7.7\%$ (`results/r46_r47_dc_sub_frozen.json`, `results/audit_conformal_stats.json`).
-- **Witness-free directionality**: $\approx 90\%$ ancestor-vs.-descendant orientation accuracy without base-model forward passes or witness checkpoints.
+- **Witness-free directionality**: **88.8%–92.7%** ($P\to D$) and **73.8%–88.7%** ($C\to D$) ancestor-vs.-descendant orientation accuracy without base-model forward passes or witness checkpoints.
 - **2×2×2 factorial confounder ablation** (`results/v4_factorial_2x2x2_n12_summary.json`, $n=12$ balanced RGB families, 96 sibling branches) disentangling shared initialization, training data, and RNG streams.
 - **Scaled-up high-res & LR stress suites** (`results/v4_rgb512_rank16_long_n15_summary.json` and `results/v4_gpu_lr_sensitivity_n15.json`, $n=15$ balanced RGB families each; exact $95\%$ CI $[0.782, 1.000]$) frozen prior to execution in `protocol_v4_scaleup_frozen.json` (`18_gpu_scaleup_v4.py`, SHA-256 prefix `0eb37228`).
 - **230 public Civitai continuation chains** (SD 1.5 & SDXL, `results/public_full_dc_sub.json`) plus wild community case studies (`results/civitai_real_cases.json`).
@@ -90,7 +90,7 @@ Expected output:
 ```text
 DC-Sub-LoRA-Provenance/
 ├── dc_sub.py                      # Standalone gauge/scale-invariant DC-Sub + Split Conformal module & CLI
-├── protocol_v2_frozen.json        # Pre-registered confirmatory protocol & script SHA-256 checksums
+├── protocol_v2_frozen.json        # Protocol-frozen confirmatory protocol & script SHA-256 checksums
 ├── requirements.txt               # Python package requirements
 ├── LICENSE                        # MIT License
 ├── scripts/
