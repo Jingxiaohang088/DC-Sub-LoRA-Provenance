@@ -1,0 +1,63 @@
+{
+  "total_original_public_adapters": 253,
+  "n_with_train_steps": 177,
+  "median_total_train_steps": 3200.0,
+  "pct_ge_600_steps": 88.7,
+  "n_with_numeric_alpha_dim": 185,
+  "n_dynamic_dim": 12,
+  "gamma_min": 0.00781,
+  "gamma_p10": 0.125,
+  "gamma_median": 0.5,
+  "gamma_p90": 1.0,
+  "gamma_max": 4.0,
+  "gamma_max_to_min_ratio": 512.0,
+  "n_distinct_gamma": 15,
+  "buckets": {
+    "lt_0.5": 27,
+    "eq_0.5": 80,
+    "eq_1.0": 71,
+    "gt_1.0": 3
+  },
+  "top_alpha_dim_pairs": [
+    [
+      "16/32",
+      36
+    ],
+    [
+      "128/128",
+      25
+    ],
+    [
+      "64/128",
+      19
+    ],
+    [
+      "32/32",
+      18
+    ],
+    [
+      "64/64",
+      14
+    ],
+    [
+      "32/64",
+      9
+    ],
+    [
+      "1/8",
+      7
+    ],
+    [
+      "8/8",
+      5
+    ],
+    [
+      "8/16",
+      5
+    ],
+    [
+      "1/32",
+      5
+    ]
+  ]
+}
