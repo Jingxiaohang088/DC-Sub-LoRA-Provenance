@@ -1,0 +1,25 @@
+{
+  "protocol_version": "v5_collateral_shared_trained_ancestor",
+  "frozen_utc": "2026-12-21T06:46:52Z",
+  "script": "scripts/20_gpu_shared_trained_ancestor_collateral.py",
+  "sha256": "be67c13c1166c4fc4cd8390401f64fe52d5bd0ef8b572bf9a335be473e19717a",
+  "sha256_prefix": "be67c13c",
+  "design": {
+    "n_families": 15,
+    "domains": [
+      "Flowers (5)",
+      "Pets (5)",
+      "Vehicles (5)"
+    ],
+    "topology": "Shared trained P(120) -> Branch1 C1(120)->D1(120,360,600) vs Branch2 C2(120)->D2(120,360,600) on disjoint donor pools + Unrelated U",
+    "lambda_fixed": 1.0,
+    "K_fixed": 6,
+    "metrics": [
+      "P_top1_vs_collateral",
+      "C1_top1_vs_collateral",
+      "frozen_tau_recall_and_collateral_fp",
+      "lofo_collateral_cal_recall_fpir",
+      "coexistence_referral_precision_f1_exact_set"
+    ]
+  }
+}
