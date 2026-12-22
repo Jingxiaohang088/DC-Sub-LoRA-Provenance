@@ -16,7 +16,7 @@ import matplotlib.patches as patches
 from matplotlib.patches import FancyBboxPatch, FancyArrowPatch
 import numpy as np
 
-ROOT = Path(__file__).resolve().parent.parent
+ROOT = Path(r"g:\gemini工作区\LoRA_Provenance_SCI_Revision")
 RES = ROOT / "results"
 FIG_DIR = ROOT / "figures"
 FIG_DIR.mkdir(parents=True, exist_ok=True)
@@ -346,7 +346,7 @@ def make_fig1():
     # ------------------------------------------------------------------
     # Stage 3 (Card 3): Core DC-Sub Geometric Scoring (x=50.3..88.3)
     # ------------------------------------------------------------------
-    stage_card(50.3, 1.5, 38.0, 43.2, "3. Core DC-Sub Scoring (Untuned $\\lambda{=}1.0$)", "#0D7A66", bg="#F2FBF8", ec="#6EE7B7")
+    stage_card(50.3, 1.5, 38.0, 43.2, "3. Core DC-Sub Scoring (Default $\\lambda{=}1.0$)", "#0D7A66", bg="#F2FBF8", ec="#6EE7B7")
 
     s_box = FancyBboxPatch((51.8, 17.5), 16.8, 21.5, boxstyle="round,pad=0.2,rounding_size=0.8",
                            facecolor="white", edgecolor="#A7F3D0", linewidth=1.1, zorder=2)
@@ -498,24 +498,28 @@ def make_fig2():
     # Panel (a): R46 I3 @ 120
     ax = axes[0]
     curves_a = [
-        ("DC-Sub ($\\lambda=1.0$)", *get_r46_dc_det(120, 1.0), PAL["dc10"], "-", 2.2),
+        ("DC-Sub ($\\lambda=1.0$)", *get_r46_dc_det(120, 1.0), PAL["dc10"], "-", 2.6, 6),
         ("Bilateral Subspace", det_r46["mean_input_output_subspace_k6"]["I3_step120"]["fpir"],
-         det_r46["mean_input_output_subspace_k6"]["I3_step120"]["fnir"], PAL["bisub"], "--", 1.8),
+         det_r46["mean_input_output_subspace_k6"]["I3_step120"]["fnir"], PAL["bisub"], "--", 2.0, 5),
         ("Output Subspace", det_r46["output_subspace_k6"]["I3_step120"]["fpir"],
-         det_r46["output_subspace_k6"]["I3_step120"]["fnir"], PAL["outsub"], "-.", 1.6),
-        ("Shang Std. BN", det_r46["shang_standard_bn"]["I3_step120"]["fpir"],
-         det_r46["shang_standard_bn"]["I3_step120"]["fnir"], PAL["shang"], ":", 1.6),
+         det_r46["output_subspace_k6"]["I3_step120"]["fnir"], PAL["outsub"], "-.", 1.7, 4),
+        ("Shang et al. (USENIX'26, 16p)", det_r46["shang_standard_bn"]["I3_step120"]["fpir"],
+         det_r46["shang_standard_bn"]["I3_step120"]["fnir"], PAL["shang"], ":", 1.8, 5),
         ("Layer Cosine", det_r46["layer_cosine"]["I3_step120"]["fpir"],
-         det_r46["layer_cosine"]["I3_step120"]["fnir"], PAL["cos"], "-", 1.6),
-        ("LoRA-Hash (256b)", det_r46["lorahash_256"]["I3_step120"]["fpir"],
-         det_r46["lorahash_256"]["I3_step120"]["fnir"], PAL["hash"], "--", 1.4),
-        ("Neural Lineage", det_r46["neural_lineage"]["I3_step120"]["fpir"],
-         det_r46["neural_lineage"]["I3_step120"]["fnir"], PAL["nl"], ":", 1.4),
+         det_r46["layer_cosine"]["I3_step120"]["fnir"], PAL["cos"], "-", 1.7, 3),
+        ("LoRA-Hash (ICME'26)", det_r46["lorahash_256"]["I3_step120"]["fpir"],
+         det_r46["lorahash_256"]["I3_step120"]["fnir"], PAL["hash"], "--", 1.5, 3),
+        ("Neural Lineage (CVPR'24, 16p)", det_r46["neural_lineage"]["I3_step120"]["fpir"],
+         det_r46["neural_lineage"]["I3_step120"]["fnir"], PAL["nl"], ":", 1.6, 3),
     ]
-    for label, x, y, col, ls, lw in curves_a:
+    for label, x, y, col, ls, lw, zo in curves_a:
         x_arr = np.asarray(x) * (100.0 if np.max(x) <= 1.01 else 1.0)
         y_arr = np.asarray(y) * (100.0 if np.max(y) <= 1.01 else 1.0)
-        ax.plot(x_arr, y_arr, label=label, color=col, linestyle=ls, linewidth=lw)
+        ax.plot(x_arr, y_arr, label=label, color=col, linestyle=ls, linewidth=lw, zorder=zo)
+    ax.annotate("DC-Sub, BiSub & OutSub\noverlap near (0%, 0%)",
+                xy=(1.0, 0.8), xytext=(14, 18), fontsize=7.8, fontweight="bold", color="#005282",
+                bbox=dict(boxstyle="round,pad=0.22", facecolor="#EFF6FF", edgecolor="#0072B2", alpha=0.95),
+                arrowprops=dict(arrowstyle="->", color="#0072B2", lw=1.1), zorder=8)
     ax.set_title("(a) HardSib-60 ($I_3$ at Step 120, $n=60$)")
     ax.set_xlabel("FPIR (%)")
     ax.set_ylabel("FNIR (%)")
@@ -523,45 +527,62 @@ def make_fig2():
     # Panel (b): R46 I3 @ 600
     ax = axes[1]
     curves_b = [
-        ("DC-Sub ($\\lambda=1.0$)", *get_r46_dc_det(600, 1.0), PAL["dc10"], "-", 2.2),
+        ("DC-Sub ($\\lambda=1.0$)", *get_r46_dc_det(600, 1.0), PAL["dc10"], "-", 2.6, 7),
         ("Bilateral Subspace", det_r46["mean_input_output_subspace_k6"]["I3_step600"]["fpir"],
-         det_r46["mean_input_output_subspace_k6"]["I3_step600"]["fnir"], PAL["bisub"], "--", 1.8),
+         det_r46["mean_input_output_subspace_k6"]["I3_step600"]["fnir"], PAL["bisub"], "--", 2.0, 5),
         ("Input Subspace", det_r46["input_subspace_k6"]["I3_step600"]["fpir"],
-         det_r46["input_subspace_k6"]["I3_step600"]["fnir"], PAL["insub"], "-.", 1.6),
-        ("Shang Std. BN", det_r46["shang_standard_bn"]["I3_step600"]["fpir"],
-         det_r46["shang_standard_bn"]["I3_step600"]["fnir"], PAL["shang"], ":", 1.8),
+         det_r46["input_subspace_k6"]["I3_step600"]["fnir"], PAL["insub"], "-.", 1.7, 4),
+        ("Shang et al. (USENIX'26, 16p)", det_r46["shang_standard_bn"]["I3_step600"]["fpir"],
+         det_r46["shang_standard_bn"]["I3_step600"]["fnir"], PAL["shang"], ":", 1.9, 6),
         ("Layer Cosine", det_r46["layer_cosine"]["I3_step600"]["fpir"],
-         det_r46["layer_cosine"]["I3_step600"]["fnir"], PAL["cos"], "-", 1.6),
-        ("LoRA-Hash (256b)", det_r46["lorahash_256"]["I3_step600"]["fpir"],
-         det_r46["lorahash_256"]["I3_step600"]["fnir"], PAL["hash"], "--", 1.4),
+         det_r46["layer_cosine"]["I3_step600"]["fnir"], PAL["cos"], "-", 1.6, 3),
+        ("LoRA-Hash (ICME'26)", det_r46["lorahash_256"]["I3_step600"]["fpir"],
+         det_r46["lorahash_256"]["I3_step600"]["fnir"], PAL["hash"], "--", 1.5, 3),
     ]
-    for label, x, y, col, ls, lw in curves_b:
+    for label, x, y, col, ls, lw, zo in curves_b:
         x_arr = np.asarray(x) * (100.0 if np.max(x) <= 1.01 else 1.0)
         y_arr = np.asarray(y) * (100.0 if np.max(y) <= 1.01 else 1.0)
-        ax.plot(x_arr, y_arr, label=label, color=col, linestyle=ls, linewidth=lw)
+        ax.plot(x_arr, y_arr, label=label, color=col, linestyle=ls, linewidth=lw, zorder=zo)
+    ax.annotate("4 collapsed baselines overlap\nat top border (FNIR = 100%)",
+                xy=(28, 99.5), xytext=(6, 74), fontsize=7.6, fontweight="bold", color="#991B1B",
+                bbox=dict(boxstyle="round,pad=0.22", facecolor="#FEF2F2", edgecolor="#DC2626", alpha=0.95),
+                arrowprops=dict(arrowstyle="->", color="#DC2626", lw=1.1), zorder=8)
+    ax.annotate("DC-Sub alone stays\nnear origin (0% FNIR)",
+                xy=(1.7, 0.5), xytext=(14, 15), fontsize=7.8, fontweight="bold", color="#005282",
+                bbox=dict(boxstyle="round,pad=0.22", facecolor="#EFF6FF", edgecolor="#0072B2", alpha=0.95),
+                arrowprops=dict(arrowstyle="->", color="#0072B2", lw=1.1), zorder=8)
     ax.set_title("(b) HardSib-60 ($I_3$ at Step 600, $n=60$)")
     ax.set_xlabel("FPIR (%)")
 
     # Panel (c): R32 Hidden Random Steps (43-760, 80 candidates)
     ax = axes[2]
     curves_c = [
-        ("DC-Sub ($\\lambda=1.0$)", *get_r32_det("dc_sub", 1.0), PAL["dc10"], "-", 2.2),
-        ("Output Subspace", *get_r32_det("output_subspace"), PAL["outsub"], "-.", 1.7),
-        ("Bilateral Subspace", *get_r32_det("bilateral_subspace"), PAL["bisub"], "--", 1.8),
-        ("Input Subspace", *get_r32_det("input_subspace"), PAL["insub"], ":", 1.7),
-        ("Layer Cosine", *get_r32_det("layer_cosine"), PAL["cos"], "-", 1.7),
+        ("DC-Sub ($\\lambda=1.0$)", *get_r32_det("dc_sub", 1.0), PAL["dc10"], "-", 2.6, 6),
+        ("Output Subspace", *get_r32_det("output_subspace"), PAL["outsub"], "-.", 1.8, 4),
+        ("Bilateral Subspace", *get_r32_det("bilateral_subspace"), PAL["bisub"], "--", 1.9, 5),
+        ("Input Subspace", *get_r32_det("input_subspace"), PAL["insub"], ":", 1.8, 4),
+        ("Layer Cosine", *get_r32_det("layer_cosine"), PAL["cos"], "-", 1.7, 3),
     ]
-    for label, x, y, col, ls, lw in curves_c:
-        ax.plot(x, y, label=label, color=col, linestyle=ls, linewidth=lw)
+    for label, x, y, col, ls, lw, zo in curves_c:
+        ax.plot(x, y, label=label, color=col, linestyle=ls, linewidth=lw, zorder=zo)
+    ax.annotate("Zero-error operating\npoint (0%, 0%)",
+                xy=(0.6, 0.6), xytext=(15, 16), fontsize=7.8, fontweight="bold", color="#005282",
+                bbox=dict(boxstyle="round,pad=0.22", facecolor="#EFF6FF", edgecolor="#0072B2", alpha=0.95),
+                arrowprops=dict(arrowstyle="->", color="#0072B2", lw=1.1), zorder=8)
     ax.set_title("(c) HiddenStep-80 (43–760 Steps, $n=16$)")
     ax.set_xlabel("FPIR (%)")
 
     for i, ax in enumerate(axes):
-        ax.set_xlim(-2, 102)
-        ax.set_ylim(-2, 102)
+        ax.set_xlim(-3, 103)
+        ax.set_ylim(-3, 103)
         ax.grid(True, alpha=0.22)
         ax.plot([0, 100], [100, 0], color="#CCCCCC", lw=0.8, ls="--", zorder=0)
-        ax.legend(loc="upper right" if i != 0 else "center right", fontsize=8.5, frameon=True, framealpha=0.92)
+        if i == 0:
+            ax.legend(loc="center right", fontsize=7.5, frameon=True, framealpha=0.95)
+        elif i == 1:
+            ax.legend(loc="center right", bbox_to_anchor=(0.98, 0.50), fontsize=7.4, frameon=True, framealpha=0.96)
+        else:
+            ax.legend(loc="upper right", fontsize=7.5, frameon=True, framealpha=0.95)
 
     fig.suptitle("Open-Set Detection Error Tradeoff (DET) Curves (Closer to Origin is Better)",
                  fontsize=11, fontweight="bold", y=1.03)
@@ -711,24 +732,41 @@ def make_fig4():
         ("dc_sub_1.0", "DC-Sub ($\\lambda=1.0$)", PAL["dc10"]),
     ]
 
-    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(12.2, 4.7), gridspec_kw={"width_ratios": [1.35, 1.0]})
+    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(12.6, 5.0), gridspec_kw={"width_ratios": [1.4, 1.0]})
 
     # Panel (a): Max sibling background score across 8 cells + dashed Ancestor P median
     y = np.arange(len(cells))
     bh = 0.19
     offsets = [-1.5 * bh, -0.5 * bh, 0.5 * bh, 1.5 * bh]
+    p_meds = {}
     for (mkey, mlbl, col), off in zip(methods, offsets):
         vals = [fac[c][mkey]["bg_max_med"] for c in cells]
         ax1.barh(y + off, vals, height=bh, label=mlbl, color=col, alpha=0.88)
         p_med = fac["I1_D1_S1"][mkey]["P_med"]
-        ax1.axvline(p_med, color=col, ls="--", lw=1.25, alpha=0.85)
+        p_meds[mkey] = p_med
+        ax1.axvline(p_med, color=col, ls="--", lw=1.45, alpha=0.9)
+
+    # Clear explanatory guide band at top so readers NEVER confuse lower sibling bars with worse scores!
+    ax1.set_ylim(len(cells) - 0.35, -1.15)
+    ax1.axhspan(-1.15, -0.52, color="#F8FAFC", zorder=0)
+    ax1.axhline(-0.52, color="#CBD5E1", lw=0.8)
+    ax1.text(0.02, -0.84, "SAFE: Bar stays LEFT of same-color dashed line (Sibling < Ancestor)",
+             fontsize=7.6, fontweight="bold", color="#065F46", va="center", ha="left")
+    ax1.annotate("3 baselines cross\ntheir dashed line (FAIL)",
+                 xy=(0.835, -0.28), xytext=(0.61, 1.55), fontsize=7.4, fontweight="bold", color="#991B1B",
+                 bbox=dict(boxstyle="round,pad=0.2", facecolor="#FEF2F2", edgecolor="#DC2626", alpha=0.95),
+                 arrowprops=dict(arrowstyle="->", color="#DC2626", lw=1.1), zorder=8)
+    ax1.annotate("DC-Sub ancestor line:\nall 8 blue bars stay left (PASS)",
+                 xy=(p_meds["dc_sub_1.0"], 3.0), xytext=(0.56, 3.85), fontsize=7.4, fontweight="bold", color="#005282",
+                 bbox=dict(boxstyle="round,pad=0.2", facecolor="#EFF6FF", edgecolor="#0072B2", alpha=0.95),
+                 arrowprops=dict(arrowstyle="->", color="#0072B2", lw=1.1), zorder=8)
+
     ax1.set_yticks(y, cell_labels, fontsize=8.0)
-    ax1.invert_yaxis()
-    ax1.set_xlabel("Max Sibling Score (Bars) vs. True Ancestor Median (Dashed Lines)")
-    ax1.set_title("(a) Fac-2x2x2 ($n=12$): Sibling Score by Confounder Cell (Step 320)")
-    ax1.set_xlim(0.0, 0.92)
+    ax1.set_xlabel("Max Fake-Sibling Score (Bars; Lower = Safer) vs. True Ancestor Median (Dashed)")
+    ax1.set_title("(a) Fac-2x2x2 ($n=12$): Fake Sibling vs. True Ancestor (Step 320)")
+    ax1.set_xlim(0.0, 0.96)
     ax1.grid(axis="x", alpha=0.22)
-    ax1.legend(loc="lower right", frameon=True, framealpha=0.92)
+    ax1.legend(loc="lower right", frameon=True, framealpha=0.94, fontsize=8.2)
 
     # Panel (b): Heatmap of Ancestor Top-1 Accuracy (/12) and Median Margin
     top1_mat = np.array([[fac[c][m[0]]["top1"] for m in methods] for c in cells], dtype=float)
@@ -758,9 +796,9 @@ def make_fig5():
     rob = json.loads((RES / "robustness_suite.json").read_text(encoding="utf-8"))
     civ = json.loads((RES / "civitai_real_cases.json").read_text(encoding="utf-8"))
 
-    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(12.6, 5.2), gridspec_kw={"width_ratios": [1.35, 1.0]})
+    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(13.0, 5.8), gridspec_kw={"width_ratios": [1.45, 1.0]})
 
-    # Panel (a): Top-1 vs I3 (%) across Clean + 12 transforms
+    # Panel (a): Clean discrete horizontal grouped bar chart (NO continuous lines connecting discrete transforms!)
     short_names = [
         "Clean", "Gauge Reparam\n($BM, M^{-1}A$)", "Alpha Scale 0.25x", "Alpha Scale 4.0x",
         "SVD Rank 8$\\to$6", "SVD Rank 8$\\to$4", "Prune 30%", "Prune 50%",
@@ -773,17 +811,31 @@ def make_fig5():
     dc_t1 = [r[dc_key]["top1_vs_I"] / 24.0 * 100.0 for r in rob]
     dir_acc = [r["dir_acc_P_to_D"] * 100.0 for r in rob]
 
-    ax1.plot(dc_t1, y, marker="o", color=PAL["dc10"], lw=2.0, ms=6.0, label="DC-Sub ($\\lambda=1.0$) / BiSub Top-1 vs $I_3$")
-    ax1.plot(dir_acc, y, marker="D", color=PAL["dc15"], ls="--", lw=1.7, ms=5.0, label="DC-Sub Directionality ($P\\to D$)")
-    ax1.plot(raw_t1, y, marker="s", color=PAL["rawab"], ls="-.", lw=1.6, ms=5.0, label="Raw Factor $(A,B)$ Cosine Top-1 vs $I_3$")
-    ax1.plot(cos_t1, y, marker="^", color=PAL["cos"], ls=":", lw=1.6, ms=5.5, label="Layer Cosine Top-1 vs $I_3$")
+    # Subtle alternating row bands so every transform is visually isolated as an independent scenario
+    for yi in y:
+        if yi % 2 == 1:
+            ax1.axhspan(yi - 0.48, yi + 0.48, color="#F1F5F9", alpha=0.65, zorder=0)
+
+    bh = 0.19
+    ax1.barh(y - 1.5 * bh, dc_t1, height=bh, color=PAL["dc10"], label="DC-Sub ($\\lambda=1.0$) Top-1 vs $I_3$", zorder=3)
+    ax1.barh(y - 0.5 * bh, dir_acc, height=bh, color=PAL["dc15"], label="DC-Sub Direction Sign ($P\\to D$)", zorder=3)
+    ax1.barh(y + 0.5 * bh, raw_t1, height=bh, color=PAL["rawab"], label="Raw Factor $(A,B)$ Cosine Top-1", zorder=3)
+    ax1.barh(y + 1.5 * bh, cos_t1, height=bh, color=PAL["cos"], label="Layer Cosine Top-1 vs $I_3$", zorder=3)
+
+    # Mark exact 0% failures clearly so zero-length bars are immediately legible
+    for yi, rv in enumerate(raw_t1):
+        if rv < 0.5:
+            ax1.text(1.5, yi + 0.5 * bh, "0%", va="center", ha="left", fontsize=6.5, fontweight="bold", color=PAL["rawab"], zorder=4)
+    # Annotate the only DC-Sub dip (SVD 8->4 directionality = 62.5%)
+    ax1.text(64.0, 5 - 0.5 * bh, "62.5%", va="center", ha="left", fontsize=6.8, fontweight="bold", color="#065F46", zorder=4)
+
     ax1.set_yticks(y, short_names, fontsize=8.0)
-    ax1.invert_yaxis()
-    ax1.set_xlim(-5, 108)
-    ax1.set_xlabel("Accuracy on 24 HardSib-60 Test Families (%)")
-    ax1.set_title("(a) Robustness Across Clean & 12 Post-Processing Transforms")
-    ax1.grid(True, alpha=0.22)
-    ax1.legend(loc="upper center", bbox_to_anchor=(0.48, -0.13), ncol=2, fontsize=7.6, frameon=True, framealpha=0.95)
+    ax1.set_ylim(len(rob) - 0.45, -0.55)
+    ax1.set_xlim(0, 108)
+    ax1.set_xlabel("Accuracy on 24 HardSib-60 Test Families at $D_{120}$ (%)")
+    ax1.set_title("(a) Discrete Robustness Across Clean & 12 Transforms (Grouped Bars)")
+    ax1.grid(axis="x", alpha=0.25, zorder=1)
+    ax1.legend(loc="upper center", bbox_to_anchor=(0.48, -0.12), ncol=2, fontsize=7.8, frameon=True, framealpha=0.95)
 
     # Panel (b): Real Civitai Multi-Architecture Rank-32 Cases
     cases = civ["continuation_pairs"] + civ["unrelated_controls"]
